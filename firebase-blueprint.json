@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Sales Lead",
+      "description": "Information about a potential client who completed the Sales Scan.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the lead" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "company": { "type": "string", "description": "Company name" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "totalScore": { "type": "number", "description": "Overall sales maturity score (0-100)" },
+        "answers": { "type": "array", "items": { "type": "number" }, "description": "Individual scores for each question" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of submission" }
+      },
+      "required": ["name", "email", "company", "phone", "totalScore", "answers", "createdAt"]
+    }
+  },
+  "firestore": {
+    "leads": {
+      "schema": "Lead",
+      "description": "Collection of sales leads generated from the scan."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  
+  # Redirect api/something to api/something.php
+  RewriteRule ^api/appointment/?$ api/appointment.php [L,QSA]
+  RewriteRule ^api/activecampaign/?$ api/activecampaign.php [L,QSA]
+
+  # SPA Routing: Redirect all other requests to index.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . index.html [L]
+</IfModule>
